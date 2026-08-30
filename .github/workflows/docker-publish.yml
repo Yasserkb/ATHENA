@@ -55,7 +55,7 @@ jobs:
           docker run --rm athena-codegraph:release-candidate version
 
       - name: Report all release-candidate vulnerabilities
-        uses: anchore/scan-action@e1165082ffb1fe366ebaf02d8526e7c4989ea9d2 # v7.4.0
+        uses: anchore/scan-action@8964e60c6fabdb85fdbbbfd9834d8f19c97a3086 # v7.4.1
         with:
           image: athena-codegraph:release-candidate
           fail-build: false
@@ -66,7 +66,7 @@ jobs:
       # Keep unfixed distro findings visible above, but block publication whenever
       # a critical vulnerability has a remediation that this image has not applied.
       - name: Block fixable critical vulnerabilities
-        uses: anchore/scan-action@e1165082ffb1fe366ebaf02d8526e7c4989ea9d2 # v7.4.0
+        uses: anchore/scan-action@8964e60c6fabdb85fdbbbfd9834d8f19c97a3086 # v7.4.1
         with:
           image: athena-codegraph:release-candidate
           fail-build: true
